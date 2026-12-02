@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script>
+        /* Applique le thème avant l'affichage pour éviter un flash */
+        try {
+            var t = localStorage.getItem("theme");
+            if (t !== "light" && t !== "dark") {
+                t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="#top" title="Revenir en haut de la page"><h1>Mon Portfolio</h1></a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Passer en mode sombre" title="Passer en mode sombre" hidden>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+    </header>
+    <main>
+        <nav class="section" aria-label="Navigation principale">
+            <a href="#a-propos" title="Aller à la section À propos">À propos</a>
+            <a href="#competences" title="Aller à la section Compétences">Compétences</a>
+            <a href="#projets" title="Aller à la section Projets">Projets</a>
+            <a href="#contact" title="Aller à la section Contact">Contact</a>
+        </nav>
+
+        <section id="a-propos" aria-labelledby="a-propos-titre">
+            <h2 id="a-propos-titre">À propos</h2>
+            <p>Je suis actuellement en première année de bachelor en informatique.</p>
+        </section>
+
+        <section id="competences" aria-labelledby="competences-titre">
+            <h2 id="competences-titre">Compétences</h2>
+            <ul class="skills">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Go</li>
+            </ul>
+        </section>
+
+        <section id="projets" aria-labelledby="projets-titre">
+            <h2 id="projets-titre">Projets</h2>
+            <div class="project-carousel" role="group" aria-label="Mes projets">
+                <article class="project-card" aria-live="polite">
+                    <h3 id="project-title"></h3>
+                    <img class="project-image" id="project-image" alt="" hidden>
+                    <p id="project-description"></p>
+                </article>
+                <div class="project-controls">
+                    <button type="button" id="previous-project" aria-label="Projet précédent">Précédent</button>
+                    <span id="project-count" aria-live="polite"></span>
+                    <button type="button" id="next-project" aria-label="Projet suivant">Suivant</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-form" aria-labelledby="contact-title">
+            <h2 id="contact-title">Me contacter</h2>
+            <form id="contact-form">
+                <div class="form-field">
+                    <label for="name">Nom</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+                <button type="submit">Envoyer l’e-mail</button>
+                <p id="contact-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <script src="animations.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="projetsys.js" defer></script>
+    <script src="contactsys.js" defer></script>
+</body>
+</html>
